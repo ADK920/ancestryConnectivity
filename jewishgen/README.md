@@ -13,4 +13,6 @@ Endpoints (found 19 Dec 2026):
 - `POST /databases/searchjson.php`: form fields SrchBOOL, GeoRegion, allcountry, dates, Months, Years, srch1, srch1v (field), srch1t (match type). Returns the matching databases with `df_id` and counts.
 - `GET /databases/recordlistjson.php?georegion=..&srchbool=AND&dates=all&Months=01&Years=2018&srch1=..&srch1v=..&srch1t=..&df=<df_id>&recstart=<0,50,100..>`: 50 result groups per page, with `pagination.total_count` and `has_next`.
 
+Regions: `00lithuania` (default) and `01jowbr` (Burial Registry). The search also answers `{"error":"NOT_LOGGED_IN"}` when the user is signed out, and the tool reports that plainly.
+
 Limits by design: it uses one search criterion per query, like the free search form. Combining criteria is a donor feature, so the tool filters on the client instead. It fetches 2 pages at a time with a 0.6 s pause. Heavy all-region scans got throttled once (the site returned its home page for a few minutes), so keep searches targeted.

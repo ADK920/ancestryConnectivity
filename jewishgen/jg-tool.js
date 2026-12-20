@@ -14,7 +14,10 @@
    field: S surname, G given name, T town, X any field
    match: Q phonetic (Beider-Morse), D sounds like (Daitch-Mokotoff), S starts with,
           E exact, F1/F2/FM fuzzy
-   region: '00lithuania' (default), or another GeoRegion value the site uses
+   region: '00lithuania' (default), or another GeoRegion value the site uses:
+           JG.REGION.jowbr ('01jowbr') is the Burial Registry (JOWBR); its datasets
+           are per country or state, e.g. df 'J_NY' (USA - New York), 'J_ISRAEL'.
+   Burials shortcut: await JG.burials('Karnis')   // every JOWBR record for a surname
 */
 (() => {
   const DF = {
@@ -25,7 +28,9 @@
     marriages:  'c9c76611-676d-487a-b0d6-da5d59e590f3',
     deaths:     '57d9db67-59fb-4a36-8392-b2f60979e2c2',
     census1897: 'LITHCENS',
+    jowbrNY:    'J_NY',   // JOWBR, USA - New York (use with region JG.REGION.jowbr)
   };
+  const REGION = { lithuania: '00lithuania', jowbr: '01jowbr' };
 
   const baseParams = (c, region) => ({
     SrchBOOL: 'AND', GeoRegion: region, allcountry: region,
@@ -55,7 +60,11 @@
   const getJSON = async (resp) => {
     const t = await resp.text();
     if (!t.trim().startsWith('{')) throw new Error('JewishGen returned a web page instead of data. Usually this is temporary throttling after many requests: wait a minute and retry more slowly. If it persists, check that the user is still signed in.');
-    return JSON.parse(t);
+    const j = JSON.parse(t);
+    if (j && j.error) throw new Error(j.error === 'NOT_LOGGED_IN'
+      ? 'JewishGen says NOT_LOGGED_IN: the user needs to sign in to jewishgen.org in this browser.'
+      : `JewishGen error: ${j.error}`);
+    return j;
   };
 
   // Which databases match, with counts and df ids.
@@ -95,7 +104,7 @@
   // search() then records() for every matching database.
   async function find(c, opts = {}) {
     const s = await search(c, opts);
-    const result = { summary: s.summary.description, total: s.summary.total_matches, databases: [] };
+    const result = { summary: s.summary?.description, total: s.summary?.total_matches, databases: [] };
     for (const d of s.databases) {
       if (!d.df) continue;
       const r = await records(d.df, c, opts);
@@ -104,6 +113,10 @@
     return result;
   }
 
-  window.JG = { DF, search, records, find, flat };
-  return 'JG ready: JG.search, JG.records, JG.find';
+  // Every Burial Registry (JOWBR) record for a term, worldwide. match defaults to exact.
+  const burials = (term, { field = 'S', match = 'E', ...opts } = {}) =>
+    find({ term, field, match }, { ...opts, region: REGION.jowbr });
+
+  window.JG = { DF, REGION, search, records, find, burials, flat };
+  return 'JG ready: JG.search, JG.records, JG.find, JG.burials';
 })();
