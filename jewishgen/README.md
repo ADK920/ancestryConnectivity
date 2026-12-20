@@ -8,6 +8,7 @@ How Claude uses it:
 3. Then it calls, for example:
    - `await JG.find({term:'Cohen', field:'S', match:'S'})`: every database with a match, with all records as text
    - `await JG.records(JG.DF.taxpayers, {term:'Vilnius', field:'T', match:'E'}, {filter:/COHEN/i})`: a whole town's records, filtered on the client
+   - `await JG.burials('Karnis')`: every Burial Registry (JOWBR) record for a surname, worldwide. This is the same as `JG.find(..., {region: JG.REGION.jowbr})`. JOWBR datasets are per country or state, for example `J_NY` (USA - New York) and `J_ISRAEL`.
 
 Endpoints (found 19 Dec 2026):
 - `POST /databases/searchjson.php`: form fields SrchBOOL, GeoRegion, allcountry, dates, Months, Years, srch1, srch1v (field), srch1t (match type). Returns the matching databases with `df_id` and counts.
