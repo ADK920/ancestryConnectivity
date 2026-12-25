@@ -22,6 +22,7 @@ await AN.readPerson('<person id>');       // page text, to confirm the fact is t
 ## Notes
 
 - Copy `surname` and `gender` exactly from the person's page, because the request carries both.
+- Leave `location` out when a fact has no place. The tool then sends an empty string, which Ancestry needs to save the fact.
 - `GPID` is Ancestry's place id, in the order city, county, state, country. Read it from the page data of a fact that already uses the place.
 - `occupation`, `residence` and `census` facts have been saved this way.
 - Editing, deleting, and attaching sources or media are not supported. Put the source in `description`.
@@ -30,3 +31,5 @@ await AN.readPerson('<person id>');       // page text, to confirm the fact is t
 ## Tested
 
 The save request was used on a live tree on 22 and 23 Dec 2026, and each fact was confirmed on the person's page. This tidied file was tested against a simulated page only (preview, save, failed save, read).
+
+The handling of facts with no place (25 Dec 2026) was tested against a simulated page only, not the live site.

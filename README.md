@@ -1,6 +1,6 @@
 # ancestryConnectivity
 
-Tools for pulling genealogy records from online databases. Each tool runs inside a browser tab on the site it searches (through Claude in Chrome's JavaScript tool), calling the same JSON endpoints or pages the site's own search uses. That way it works with the user's own sign-in, and with sites that refuse requests from servers. No tool stores passwords, cookies or tokens. `nyc-vital-records/` is different: it is a plain Python script that uses an official public API and needs no browser.
+Tools for pulling genealogy records from online databases. Each tool runs inside a browser tab on the site it searches (through Claude in Chrome's JavaScript tool), calling the same JSON endpoints or pages the site's own search uses. That way it works with the user's own sign-in, and with sites that refuse requests from servers. No tool stores passwords, cookies or tokens. `nyc-vital-records/` and `gedcom/` are different: they are plain Python scripts that need no browser. The first uses an official public API, and the second only reads files on your computer.
 
 | Folder | Source | Sign-in |
 |---|---|---|
@@ -10,6 +10,7 @@ Tools for pulling genealogy records from online databases. Each tool runs inside
 | [yadvashem/](yadvashem/) | Yad Vashem names database (Pages of Testimony, victim lists) | None |
 | [nyc-archives/](nyc-archives/) | NYC Municipal Archives digital collections (1940s and 1980s tax photos and more) | None |
 | [nyc-vital-records/](nyc-vital-records/) | NYC birth, marriage and death certificate indexes (official Open Data API, Python) | None |
+| [gedcom/](gedcom/) | Checks a GEDCOM tree file and compares two versions (Python, offline) | None |
 | [ancestry/](ancestry/) | Adds facts to an Ancestry family tree (writes to the live tree) | Ancestry account |
 
 Each folder's README lists the endpoints, example calls, and what was tested.
