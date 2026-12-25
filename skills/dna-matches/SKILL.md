@@ -31,15 +31,7 @@ Every range covers several relationships, so never state one as fact from cM alo
 
 ## ThruLines
 
-ThruLines guesses how a match relates by joining the tree linked to the kit to other members' trees. It needs three things to work:
-
-- a tree linked to the kit,
-- the test linked to the **tester's own** person record, not a sibling's,
-- the tester's own details filled in, including a birth place.
-
-A test attached to the wrong sibling's person record leaves ThruLines blank while Common Ancestors still works, which is worth checking first. After a fix it takes about a day to rebuild, so schedule the check.
-
-Read it carefully. A "half" cousin label usually means the two trees disagree about a spouse's name, not that the relationship is half: these cousins show as half because the other family's tree names Leib's wife Rachel Blum. An empty branch, like Wolf's, means nobody with a deep enough tree, not that he has no descendants. And ThruLines is only as good as the trees under it, which is why its paths are leads.
+ThruLines draws the path between a match and a shared ancestor. It needs a tree linked to the kit, the test linked to the **tester's own** person record rather than a sibling's, and the tester's own birth place filled in; a test on the wrong sibling leaves it blank while Common Ancestors still works. `thrulines` covers the setup, the failure modes and how to read a card.
 
 ## Placing a match
 
