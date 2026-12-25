@@ -24,5 +24,6 @@ Instructions for Claude, one folder per task. Each is a `SKILL.md` that can be a
 | [build-a-site-tool](skills/build-a-site-tool/) | Adding a tool for a new site to this repo |
 | [research-an-address](skills/research-an-address/) | Block and lot, tax photos, and what became of a building |
 | [write-the-family-document](skills/write-the-family-document/) | Writing a sourced write-up and saving both copies |
+| [thrulines](skills/thrulines/) | Setting up, diagnosing and reading Ancestry ThruLines |
 
 References the skills point at: [names-and-places](skills/references/names-and-places.md) (spellings, Hebrew and English name pairs, town forms) and [record-types](skills/references/record-types.md) (what each record names, and what it can't).
