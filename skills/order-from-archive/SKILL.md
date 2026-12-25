@@ -15,7 +15,15 @@ An archive answers a precise reference quickly and a vague description slowly or
 
 The archives used so far: **LCVA** (Lithuanian Central State Archives, Vilnius, lcva@archyvai.lt) for 20th-century passports and HIAS papers; **LVIA** (Lithuanian State Historical Archives) for pre-1918 registers; **KRA** (Kaunas Regional State Archives) for tax and trade lists; the **NYC Municipal Archives** (research@records.nyc.gov) for certificates and tax photographs.
 
-## The letter
+## Which letter to write
+
+There are two, and the difference is whether you already have a reference.
+
+**An availability inquiry**, when you don't. Ask whether the archive holds a named class of records for a town and period, whether they survive, whether they can be searched or copied, and what a search would cost. List the record types you want (vital registers, family lists, revision lists, draft lists, voter lists), give the family with names, years and every spelling of the surname in both alphabets, and list the references you already have so they aren't repeated. Ask where the records are if the archive doesn't hold them.
+
+**A copy request**, when you do. That is the letter below.
+
+## The copy request
 
 Follow the pattern of the LCVA request already in the Drive ancestry folder, which the archive accepted. It has, in order:
 
