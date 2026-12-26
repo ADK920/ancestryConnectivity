@@ -31,6 +31,8 @@ This is where the record's content goes, and it is what a later search actually 
 
 Write what the document says, not what it proves; the reasoning belongs in the write-up.
 
+When a document carries no date, ask for one rather than leaving the description vague, and say what bounds it in the meantime: the phone book listing has to predate Wolf's death in June 1953.
+
 ## Saving
 
 Upload with the Drive connector into that folder, by file reference from the working directory. The connector can create files and edit the ones it created, but cannot edit Andrew's own files or delete anything, so a rename or a description change on his file is something to tell him about rather than attempt.
