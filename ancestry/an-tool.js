@@ -13,6 +13,8 @@
      await AN.addFact(fact, { save: true });  // writes to the live tree
      await AN.readPerson('<person id>');      // text of the facts page, to check a save
 
+   Leave location out for a fact with no place.
+
    eventType: occupation, residence and census have been used.
    Editing, deleting, and attaching sources or media are not supported.
 */
@@ -39,9 +41,12 @@
     if (!surname) throw new Error("Give surname exactly as it is on the person's page.");
     if (!['Male', 'Female'].includes(gender)) throw new Error("gender must be 'Male' or 'Female', as on the person's page.");
     if (!eventType) throw new Error('Give eventType, for example residence.');
+    // With no place, Ancestry only saves the fact if location is an empty string.
+    if (place?.GPID && !place.placeName) throw new Error('Give placeName with the GPID.');
+    const where = place?.placeName ? { GPID: '', showUnderline: false, ...place } : '';
     const body = {
       assertionId: '0', date, description, eventType, gender,
-      location: { placeName: '', GPID: '', showUnderline: false, ...place },
+      location: where,
       name: { givenName: '', surname, suffix: '' },
       preferred: null, showMap: false, showOnLifeStory: true, title: '',
     };
