@@ -111,21 +111,32 @@
       && (x.length < 3 || y.length < 3 || x[1][0] === y[1][0]);
   }
 
+  // An index slip changes letters, so two names for one man usually still share a word.
+  // A surname read as 'Sarnple' shares 'John'; a wholly different name shares nothing.
+  const shareWord = (a, b) => { const y = words(b); return words(a).some((w) => w.length > 2 && y.includes(w)); };
+
   // 'match', 'check' (a person must look at the image) or 'other' (someone else)
   function judge(rec, who) {
     const n = digits(rec.serviceNumber); const want = digits(who.serviceNumber); const named = sameName(rec.name, who.name);
-    if (n && n === want) return { status: 'match', why: named ? '' : `same service number, indexed under the name "${rec.name}"` };
+    // '643 123 45 67': the index sometimes puts another column's digits in front.
+    if (n && (n === want || (n.length > want.length && n.endsWith(want)))) {
+      if (!shareWord(rec.name, who.name)) return { status: 'check', why: `same service number, but indexed under a different name, "${rec.name}": check the image` };
+      const why = [n === want ? '' : `service number indexed as ${rec.serviceNumber}`, named ? '' : `same service number, indexed under the name "${rec.name}"`];
+      return { status: 'match', why: why.filter(Boolean).join('; ') };
+    }
     if (n && oneDigitOff(n, want) && named) return { status: 'match', why: `service number indexed as ${rec.serviceNumber}, one digit off: check the image` };
+    if (n.length >= 4 && n.length < want.length && want.startsWith(n) && named) return { status: 'check', why: `service number cut short in the index (${rec.serviceNumber}): check the image` };
     if (!n && named) return { status: 'check', why: 'the index gives no service number: check the image' };
     return { status: 'other', why: '' };
   }
 
   // Put a date on each entry. Ancestry's "Enlistment Date" is sometimes the real
-  // enlistment and sometimes the date of the roll, so the earliest one that repeats
-  // is taken as the enlistment, and any later one as the date of the roll.
+  // enlistment and sometimes the date of the roll, so the most common one is taken
+  // as the enlistment (the earliest, if several tie), and any later one as the date of the roll.
   function arrange(recs, enlistedOn) {
     const full = recs.map((r) => isoDate(r.enlistmentField)).filter((d) => d.length === 10).sort();
-    const enlisted = isoDate(enlistedOn) || full.find((d, i) => full[i + 1] === d) || full[0] || '';
+    const count = (d) => full.filter((x) => x === d).length;
+    const enlisted = isoDate(enlistedOn) || full.reduce((best, d) => (best && count(best) >= count(d) ? best : d), '');
     const out = recs.map((r) => {
       const field = isoDate(r.enlistmentField);
       const roll = isoDate(r.dateField) || (enlisted && field.length === 10 && field > enlisted ? field : '');

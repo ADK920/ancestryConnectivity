@@ -54,6 +54,27 @@ test('timeline orders entries, keeps misindexed ones and leaves out other people
   assert.equal(s.calls.length, before, 'a second call sends nothing new');
 });
 
+test('awkward index entries: misread dates, other names, long and short numbers', async () => {
+  const f = (name, number, date) => rec('', { SelfName: name, [N]: number, [E]: date });
+  const records = {
+    1: f('John Q Sample', '123 45 67', '5 Feb 1943'), 2: f('John Q Sample', '123 45 67', '5 Feb 1943'), // misread, and it repeats
+    3: f('John Q Sample', '123 45 67', '5 Mar 1943'), 4: f('John Q Sample', '123 45 67', '5 Mar 1943'),
+    5: f('John Q Sample', '643 123 45 67', '5 Mar 1943'), // extra digits in front
+    6: f('Peter Other', '123 45 67', ''), // right number, wholly different name
+    7: f('John Q Sample', '123 45', ''), // cut short
+    8: f('Peter Other', '123 45', ''),
+  };
+  const { NAVY } = load('navy-tool.js', async (url) => {
+    const m = url.match(/record\/1143\/(\d+)\//);
+    return reply(m ? records[m[1]] : { page: { hitCount: 8 }, results: { items: Object.keys(records).map((recordId) => ({ recordId })) } });
+  });
+  const t = await NAVY.timeline(who, { delayMs: 0 });
+  assert.equal(t.enlisted, '1943-03-05');
+  const status = Object.fromEntries(t.entries.map((e) => [e.id, e.status]));
+  assert.deepEqual(status, { 1: 'match', 2: 'match', 3: 'match', 4: 'match', 5: 'match', 6: 'check', 7: 'check' });
+  assert.deepEqual(t.otherPeople.map((o) => o.id), ['8']);
+});
+
 test('a 429 stops at once, keeps what was read, and blocks further requests', async () => {
   const s = site({ limitAfter: 4 }); const { NAVY } = load('navy-tool.js', s.fetch);
   const t = await NAVY.timeline(who, { delayMs: 0 });
