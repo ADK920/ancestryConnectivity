@@ -7,7 +7,7 @@
    Usage after injecting this file:
      const fact = { pid: '<person id>', surname: 'Cohen', gender: 'Male',
                     eventType: 'residence', date: '1889',
-                    location: { placeName: 'Vidzy, Vitebsk, Belarus', GPID: '346123,0,344242,5034' },
+                    location: 'Vidzy, Vitebsk, Belarus',
                     description: 'Taxpayer list. Source: ...' };
      await AN.addFact(fact);                  // preview only, nothing is sent
      await AN.addFact(fact, { save: true });  // writes to the live tree
@@ -15,7 +15,8 @@
 
    Leave location out for a fact with no place.
 
-   eventType: occupation, residence and census have been used.
+   eventType: occupation, residence, census, military, arrival, burial and
+   description have been used.
    Editing, deleting, and attaching sources or media are not supported.
 */
 (() => {
@@ -41,12 +42,12 @@
     if (!surname) throw new Error("Give surname exactly as it is on the person's page.");
     if (!['Male', 'Female'].includes(gender)) throw new Error("gender must be 'Male' or 'Female', as on the person's page.");
     if (!eventType) throw new Error('Give eventType, for example residence.');
-    // With no place, Ancestry only saves the fact if location is an empty string.
-    if (place?.GPID && !place.placeName) throw new Error('Give placeName with the GPID.');
-    const where = place?.placeName ? { GPID: '', showUnderline: false, ...place } : '';
+    // Ancestry answers 400 unless location is plain text, or an empty string for no place.
+    const where = typeof place === 'string' ? place.trim() : place?.placeName;
+    if (place && !where) throw new Error("Give location as the place's name, or leave it out.");
     const body = {
       assertionId: '0', date, description, eventType, gender,
-      location: where,
+      location: where || '',
       name: { givenName: '', surname, suffix: '' },
       preferred: null, showMap: false, showOnLifeStory: true, title: '',
     };

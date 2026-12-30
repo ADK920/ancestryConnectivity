@@ -11,13 +11,13 @@ Tools for pulling genealogy records from online databases. Each tool runs inside
 | [nyc-archives/](nyc-archives/) | NYC Municipal Archives digital collections (1940s and 1980s tax photos and more) | None |
 | [nyc-vital-records/](nyc-vital-records/) | NYC birth, marriage and death certificate indexes (official Open Data API, Python) | None |
 | [gedcom/](gedcom/) | Checks a GEDCOM tree file and compares two versions (Python, offline) | None |
-| [ancestry/](ancestry/) | Adds facts to an Ancestry family tree (writes to the live tree) | Ancestry account |
+| [ancestry/](ancestry/) | Adds facts to an Ancestry family tree (writes to the live tree), and builds a WWII Navy service timeline (read-only) | Ancestry account |
 
 Each folder's README lists the endpoints, example calls, and what was tested.
 
 General use:
 1. Open a tab on the site in Chrome with the Claude extension connected, signed in if the site needs it.
-2. Run the tool file's contents with the JavaScript tool. It defines a global (`JG`, `FS`, `F3`, `YV` `NYMA` or `AN`).
+2. Run the tool file's contents with the JavaScript tool. It defines a global (`JG`, `FS`, `F3`, `YV`, `NYMA`, `AN` or `NAVY`).
 3. Call its functions. Re-inject after the tab navigates to a new page.
 
 Keep searches targeted. Every tool paces its requests.
