@@ -84,7 +84,7 @@
     return rec;
   }
 
-  // '26 Jun 1943' or 'Jun 1943' -> '1943-06-26' or '1943-06'
+  // '5 Mar 1943' or 'Mar 1943' -> '1943-03-05' or '1943-03'
   function isoDate(s) {
     const m = String(s || '').match(/^(?:(\d{1,2})\s+)?([A-Za-z]{3})[a-z]*\s+(\d{4})$/);
     const month = m ? MONTHS.findIndex((x) => x.toLowerCase() === m[2].toLowerCase()) + 1 : 0;
